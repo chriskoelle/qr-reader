@@ -17,7 +17,7 @@ class ViewfinderPanel: NSPanel {
         level = .floating
         hasShadow = false
         isMovableByWindowBackground = false
-        collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
+        collectionBehavior = [.fullScreenAuxiliary]
         isReleasedWhenClosed = false
         animationBehavior = .utilityWindow
         title = "QR Viewfinder"

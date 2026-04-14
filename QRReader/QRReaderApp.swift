@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 
 @main
 struct QRReaderApp: App {
@@ -19,6 +20,8 @@ struct QRReaderApp: App {
 class AppDelegate: NSObject, NSApplicationDelegate {
     let scannerService = ScannerService()
     var viewfinderPanel: ViewfinderPanel!
+    var resultsOverlay: ResultsOverlayPanel!
+    private var cancellables = Set<AnyCancellable>()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         // Position viewfinder near center of screen
@@ -33,7 +36,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             scannerService: scannerService,
             frame: NSRect(origin: origin, size: size)
         )
-        viewfinderPanel.orderFront(nil)
+
+        resultsOverlay = ResultsOverlayPanel(scannerService: scannerService)
 
         scannerService.configure(
             windowNumber: viewfinderPanel.windowNumber,
@@ -41,5 +45,37 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         )
         scannerService.checkPermissions()
         scannerService.startScanning()
+
+        // Show viewfinder and position overlay
+        viewfinderPanel.orderFront(nil)
+        resultsOverlay.orderFront(nil)
+        updateOverlayPosition()
+
+        // Track viewfinder movement/resize to reposition overlay
+        NotificationCenter.default.publisher(for: NSWindow.didMoveNotification, object: viewfinderPanel)
+            .merge(with: NotificationCenter.default.publisher(for: NSWindow.didResizeNotification, object: viewfinderPanel))
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in self?.updateOverlayPosition() }
+            .store(in: &cancellables)
+
+        // Tie viewfinder + overlay visibility to scanning state
+        scannerService.$isScanning
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] scanning in
+                if scanning {
+                    self?.viewfinderPanel.orderFront(nil)
+                    self?.resultsOverlay.orderFront(nil)
+                    self?.updateOverlayPosition()
+                } else {
+                    self?.viewfinderPanel.orderOut(nil)
+                    self?.resultsOverlay.orderOut(nil)
+                }
+            }
+            .store(in: &cancellables)
+    }
+
+    private func updateOverlayPosition() {
+        guard let viewfinderFrame = viewfinderPanel?.frame else { return }
+        resultsOverlay.reposition(relativeTo: viewfinderFrame)
     }
 }

@@ -11,6 +11,7 @@
 		A100000000000000000000F1 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000A1 /* ContentView.swift */; };
 		A100000000000000000000F2 /* ViewfinderPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000A2 /* ViewfinderPanel.swift */; };
 		A100000000000000000000F3 /* ScannerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000A3 /* ScannerService.swift */; };
+		A100000000000000000000F4 /* ResultsOverlayPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000A5 /* ResultsOverlayPanel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -19,6 +20,7 @@
 		A100000000000000000000A2 /* ViewfinderPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewfinderPanel.swift; sourceTree = "<group>"; };
 		A100000000000000000000A3 /* ScannerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannerService.swift; sourceTree = "<group>"; };
 		A100000000000000000000A4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A100000000000000000000A5 /* ResultsOverlayPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultsOverlayPanel.swift; sourceTree = "<group>"; };
 		A100000000000000000000A9 /* QR Reader.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "QR Reader.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -48,6 +50,7 @@
 				A100000000000000000000A1 /* ContentView.swift */,
 				A100000000000000000000A2 /* ViewfinderPanel.swift */,
 				A100000000000000000000A3 /* ScannerService.swift */,
+				A100000000000000000000A5 /* ResultsOverlayPanel.swift */,
 				A100000000000000000000A4 /* Info.plist */,
 			);
 			path = QRReader;
@@ -117,6 +120,7 @@
 				A100000000000000000000F1 /* ContentView.swift in Sources */,
 				A100000000000000000000F2 /* ViewfinderPanel.swift in Sources */,
 				A100000000000000000000F3 /* ScannerService.swift in Sources */,
+				A100000000000000000000F4 /* ResultsOverlayPanel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

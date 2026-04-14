@@ -28,7 +28,8 @@ xcrun swiftc \
     QRReader/QRReaderApp.swift \
     QRReader/ContentView.swift \
     QRReader/ViewfinderPanel.swift \
-    QRReader/ScannerService.swift
+    QRReader/ScannerService.swift \
+    QRReader/ResultsOverlayPanel.swift
 
 cat > "$CONTENTS/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -53,6 +54,8 @@ cat > "$CONTENTS/Info.plist" <<'PLIST'
 	<string>1</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>13.0</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 	<key>NSScreenCaptureUsageDescription</key>
@@ -60,6 +63,11 @@ cat > "$CONTENTS/Info.plist" <<'PLIST'
 </dict>
 </plist>
 PLIST
+
+# Copy icon
+RESOURCES="$CONTENTS/Resources"
+mkdir -p "$RESOURCES"
+cp QRReader/AppIcon.icns "$RESOURCES/"
 
 codesign --force --sign - "$APP_DIR"
 

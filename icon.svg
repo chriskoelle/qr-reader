@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a2e"/>
+      <stop offset="100%" style="stop-color:#16213e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4facfe"/>
+      <stop offset="100%" style="stop-color:#00f2fe"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded square background -->
+  <rect x="40" y="40" width="944" height="944" rx="200" ry="200" fill="url(#bg)"/>
+
+  <!-- QR code pattern (simplified, stylized) -->
+  <!-- Top-left position marker -->
+  <rect x="180" y="180" width="200" height="200" rx="20" fill="none" stroke="url(#accent)" stroke-width="32"/>
+  <rect x="230" y="230" width="100" height="100" rx="10" fill="url(#accent)"/>
+
+  <!-- Top-right position marker -->
+  <rect x="644" y="180" width="200" height="200" rx="20" fill="none" stroke="url(#accent)" stroke-width="32"/>
+  <rect x="694" y="230" width="100" height="100" rx="10" fill="url(#accent)"/>
+
+  <!-- Bottom-left position marker -->
+  <rect x="180" y="644" width="200" height="200" rx="20" fill="none" stroke="url(#accent)" stroke-width="32"/>
+  <rect x="230" y="694" width="100" height="100" rx="10" fill="url(#accent)"/>
+
+  <!-- Data modules (decorative dots) -->
+  <rect x="440" y="200" width="50" height="50" rx="8" fill="url(#accent)" opacity="0.7"/>
+  <rect x="510" y="200" width="50" height="50" rx="8" fill="url(#accent)" opacity="0.5"/>
+  <rect x="440" y="270" width="50" height="50" rx="8" fill="url(#accent)" opacity="0.5"/>
+  <rect x="510" y="270" width="50" height="50" rx="8" fill="url(#accent)" opacity="0.7"/>
+
+  <rect x="200" y="440" width="50" height="50" rx="8" fill="url(#accent)" opacity="0.5"/>
+  <rect x="270" y="440" width="50" height="50" rx="8" fill="url(#accent)" opacity="0.7"/>
+  <rect x="200" y="510" width="50" height="50" rx="8" fill="url(#accent)" opacity="0.7"/>
+  <rect x="270" y="510" width="50" height="50" rx="8" fill="url(#accent)" opacity="0.5"/>
+
+  <rect x="440" y="440" width="50" height="50" rx="8" fill="url(#accent)" opacity="0.6"/>
+  <rect x="510" y="440" width="50" height="50" rx="8" fill="url(#accent)" opacity="0.4"/>
+  <rect x="440" y="510" width="50" height="50" rx="8" fill="url(#accent)" opacity="0.4"/>
+  <rect x="510" y="510" width="50" height="50" rx="8" fill="url(#accent)" opacity="0.6"/>
+
+  <rect x="680" y="440" width="50" height="50" rx="8" fill="url(#accent)" opacity="0.7"/>
+  <rect x="750" y="440" width="50" height="50" rx="8" fill="url(#accent)" opacity="0.5"/>
+  <rect x="680" y="510" width="50" height="50" rx="8" fill="url(#accent)" opacity="0.5"/>
+
+  <rect x="440" y="680" width="50" height="50" rx="8" fill="url(#accent)" opacity="0.5"/>
+  <rect x="510" y="680" width="50" height="50" rx="8" fill="url(#accent)" opacity="0.7"/>
+  <rect x="440" y="750" width="50" height="50" rx="8" fill="url(#accent)" opacity="0.7"/>
+
+  <rect x="680" y="680" width="50" height="50" rx="8" fill="url(#accent)" opacity="0.6"/>
+  <rect x="750" y="680" width="50" height="50" rx="8" fill="url(#accent)" opacity="0.4"/>
+  <rect x="680" y="750" width="50" height="50" rx="8" fill="url(#accent)" opacity="0.5"/>
+  <rect x="750" y="750" width="50" height="50" rx="8" fill="url(#accent)" opacity="0.7"/>
+
+  <!-- Viewfinder overlay corners -->
+  <!-- Top-left corner -->
+  <path d="M140 300 L140 160 Q140 120 180 120 L300 120" fill="none" stroke="white" stroke-width="16" stroke-linecap="round" opacity="0.9"/>
+  <!-- Top-right corner -->
+  <path d="M724 120 L864 120 Q904 120 904 160 L904 300" fill="none" stroke="white" stroke-width="16" stroke-linecap="round" opacity="0.9"/>
+  <!-- Bottom-left corner -->
+  <path d="M140 724 L140 864 Q140 904 180 904 L300 904" fill="none" stroke="white" stroke-width="16" stroke-linecap="round" opacity="0.9"/>
+  <!-- Bottom-right corner -->
+  <path d="M724 904 L864 904 Q904 904 904 864 L904 724" fill="none" stroke="white" stroke-width="16" stroke-linecap="round" opacity="0.9"/>
+</svg>
