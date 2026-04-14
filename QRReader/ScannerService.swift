@@ -23,6 +23,8 @@ class ScannerService: ObservableObject {
     private var frameProvider: (() -> NSRect)?
     private var timer: Timer?
     private var isProcessing = false
+    private var missCount = 0
+    private let missThreshold = 3 // Clear result after ~1s of no detection
     private let detectionQueue = DispatchQueue(label: "com.qrreader.detection", qos: .userInitiated)
 
     func configure(windowNumber: Int, frameProvider: @escaping () -> NSRect) {
@@ -67,10 +69,14 @@ class ScannerService: ObservableObject {
         }
     }
 
-    func clearHistory() {
-        history.removeAll()
+    func clearCurrentResult() {
         currentResult = nil
         isDetected = false
+    }
+
+    func clearHistory() {
+        history.removeAll()
+        clearCurrentResult()
     }
 
     private func performScan() {
@@ -119,19 +125,29 @@ class ScannerService: ObservableObject {
 
             if let first = results.first, let payload = first.payloadStringValue {
                 DispatchQueue.main.async {
+                    self?.missCount = 0
                     self?.isDetected = true
                     if self?.currentResult?.text != payload {
-                        NSSound(named: "Tink")?.play()
                         let result = ScanResult(text: payload, timestamp: Date())
                         self?.currentResult = result
-                        self?.history.insert(result, at: 0)
-                        if let count = self?.history.count, count > 50 {
-                            self?.history = Array(self?.history.prefix(50) ?? [])
+                        // Only add to history and play sound for genuinely new codes
+                        if self?.history.first?.text != payload {
+                            NSSound(named: "Tink")?.play()
+                            self?.history.insert(result, at: 0)
+                            if let count = self?.history.count, count > 50 {
+                                self?.history = Array(self?.history.prefix(50) ?? [])
+                            }
                         }
                     }
                 }
             } else {
-                DispatchQueue.main.async { self?.isDetected = false }
+                DispatchQueue.main.async {
+                    self?.isDetected = false
+                    self?.missCount += 1
+                    if let self = self, self.missCount >= self.missThreshold {
+                        self.currentResult = nil
+                    }
+                }
             }
         }
         request.symbologies = [.qr, .aztec, .dataMatrix, .pdf417]

@@ -51,7 +51,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         resultsOverlay.orderFront(nil)
         updateOverlayPosition()
 
-        // Track viewfinder movement/resize to reposition overlay
+        // Track viewfinder movement/resize to reposition overlay and clear result
         NotificationCenter.default.publisher(for: NSWindow.didMoveNotification, object: viewfinderPanel)
             .merge(with: NotificationCenter.default.publisher(for: NSWindow.didResizeNotification, object: viewfinderPanel))
             .receive(on: DispatchQueue.main)
@@ -72,6 +72,31 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 }
             }
             .store(in: &cancellables)
+
+        // Hide viewfinder when app loses focus, show when it regains focus
+        NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.didActivateApplicationNotification)
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] notification in
+                guard let self = self else { return }
+                guard let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication else { return }
+                if app.bundleIdentifier == Bundle.main.bundleIdentifier {
+                    // Our app activated - show viewfinder if scanning
+                    if self.scannerService.isScanning {
+                        self.viewfinderPanel.orderFront(nil)
+                        self.resultsOverlay.orderFront(nil)
+                        self.updateOverlayPosition()
+                    }
+                } else {
+                    // Another app activated - hide viewfinder
+                    self.viewfinderPanel.orderOut(nil)
+                    self.resultsOverlay.orderOut(nil)
+                }
+            }
+            .store(in: &cancellables)
+    }
+
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        return true
     }
 
     private func updateOverlayPosition() {
