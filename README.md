@@ -20,29 +20,25 @@ Also supports Aztec, Data Matrix, and PDF417 barcodes.
 
 ## Install
 
-Download the latest DMG from the releases, or build from source:
+Requires Xcode Command Line Tools (or Xcode) with the macOS SDK.
 
 ```bash
-# Build the app
-./build.sh
-
-# Package as DMG
-./package.sh
-
-# Or just copy directly to Applications
-cp -r ".build/QR Reader.app" /Applications/
-```
-
-## Build from source
-
-Requires Xcode or Xcode Command Line Tools with the macOS SDK.
-
-```bash
+# Clone and build
+git clone https://github.com/chriskoelle/qr-reader.git
+cd qr-reader
 ./build.sh
 open ".build/QR Reader.app"
+
+# Optional: copy to Applications
+cp -r ".build/QR Reader.app" /Applications/
+
+# Optional: package as DMG
+./package.sh
 ```
 
 If you have Xcode installed, you can also open `QRReader.xcodeproj` directly.
+
+> **Note:** The app is ad-hoc signed, so macOS Gatekeeper will block it on first launch. Go to System Settings > Privacy & Security and click **Open Anyway** to allow it.
 
 ## Usage
 

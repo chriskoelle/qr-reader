@@ -51,7 +51,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         resultsOverlay.orderFront(nil)
         updateOverlayPosition()
 
-        // Track viewfinder movement/resize to reposition overlay and clear result
+        // Track viewfinder movement/resize to reposition overlay
         NotificationCenter.default.publisher(for: NSWindow.didMoveNotification, object: viewfinderPanel)
             .merge(with: NotificationCenter.default.publisher(for: NSWindow.didResizeNotification, object: viewfinderPanel))
             .receive(on: DispatchQueue.main)
