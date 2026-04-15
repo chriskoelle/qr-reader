@@ -2,6 +2,8 @@
 
 A lightweight macOS app for reading QR codes from anything on your screen. Drag a floating viewfinder over any QR code in any app and it decodes it instantly.
 
+![QR Reader scanning a QR code from a chat message](screenshot.png)
+
 ## Features
 
 - **Floating viewfinder** - A transparent overlay you position over any QR code on screen
