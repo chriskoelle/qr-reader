@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>QR Reader Demo</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    background: #f8f8f8;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Lato', sans-serif;
+    color: #d1d2d3;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 260px;
+    background: #3f0e40;
+    border-right: 1px solid #522653;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+  .workspace-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid #522653;
+  }
+  .workspace-name {
+    font-size: 16px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .sidebar-section {
+    padding: 12px 0;
+  }
+  .sidebar-section-title {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    padding: 0 16px 6px;
+    font-weight: 600;
+  }
+  .channel {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 16px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    cursor: pointer;
+  }
+  .channel:hover { background: rgba(255,255,255,0.06); }
+  .channel.active {
+    background: #1264a3;
+    color: white;
+    border-radius: 6px;
+    margin: 0 8px;
+    padding: 4px 8px;
+  }
+  .channel .hash { opacity: 0.6; font-size: 13px; }
+  .unread { color: #ffffff; font-weight: 600; }
+  .badge {
+    margin-left: auto;
+    background: #e01e5a;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 10px;
+  }
+
+  /* Main chat area */
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .chat-header {
+    padding: 12px 20px;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: white;
+  }
+  .chat-header .hash { color: #999; font-size: 15px; }
+  .chat-header .name { font-size: 15px; font-weight: 700; color: #1d1c1d; }
+  .chat-header .topic { font-size: 13px; color: #999; margin-left: 12px; }
+
+  .messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background: white;
+  }
+
+  .message {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .message .avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: white;
+  }
+  .message .content { flex: 1; }
+  .message .meta {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .message .author { font-weight: 700; font-size: 14px; color: #1d1c1d; }
+  .message .time { font-size: 11px; color: #999; }
+  .message .text { font-size: 14px; line-height: 1.5; color: #1d1c1d; }
+  .message .text a { color: #1d9bd1; text-decoration: none; }
+  .message .text a:hover { text-decoration: underline; }
+
+  .qr-attachment {
+    margin-top: 8px;
+    background: #f8f8f8;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .qr-attachment #qr {
+    background: white;
+    border-radius: 6px;
+    padding: 10px;
+  }
+  .qr-attachment #qr img { display: block; image-rendering: pixelated; }
+  .qr-attachment .qr-label {
+    font-size: 13px;
+    color: #888;
+    max-width: 180px;
+    line-height: 1.4;
+  }
+  .qr-attachment .qr-label strong { color: #1d1c1d; }
+
+  .reactions {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .reaction {
+    background: rgba(29, 155, 209, 0.12);
+    border: 1px solid rgba(29, 155, 209, 0.25);
+    border-radius: 12px;
+    padding: 2px 8px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .reaction .count { color: #1d9bd1; font-size: 11px; }
+
+  .reply-thread {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #1d9bd1;
+    cursor: pointer;
+  }
+  .reply-thread:hover { text-decoration: underline; }
+
+  .composer {
+    padding: 12px 20px 20px;
+    background: white;
+  }
+  .composer-box {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: #999;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="workspace-header">
+      <div class="workspace-name">Acme Corp</div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Channels</div>
+      <div class="channel"><span class="hash">#</span> general</div>
+      <div class="channel active"><span class="hash">#</span> engineering</div>
+      <div class="channel unread"><span class="hash">#</span> design <span class="badge">3</span></div>
+      <div class="channel"><span class="hash">#</span> random</div>
+      <div class="channel"><span class="hash">#</span> ops-alerts</div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Direct Messages</div>
+      <div class="channel">Sarah Chen</div>
+      <div class="channel unread">Mike Torres <span class="badge">1</span></div>
+      <div class="channel">Jamie Lee</div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="chat-header">
+      <span class="hash">#</span>
+      <span class="name">engineering</span>
+      <span class="topic">Ship it or it didn't happen</span>
+    </div>
+
+    <div class="messages">
+      <div class="message">
+        <div class="avatar" style="background: #e01e5a;">ST</div>
+        <div class="content">
+          <div class="meta">
+            <span class="author">Sarah Chen</span>
+            <span class="time">10:32 AM</span>
+          </div>
+          <div class="text">Are we still doing the architecture review today? I haven't seen a calendar invite</div>
+        </div>
+      </div>
+
+      <div class="message">
+        <div class="avatar" style="background: #2eb67d;">MT</div>
+        <div class="content">
+          <div class="meta">
+            <span class="author">Mike Torres</span>
+            <span class="time">10:34 AM</span>
+          </div>
+          <div class="text">Yeah — the conf room AV is broken so we're doing it on Zoom. Here's the join code:</div>
+          <div class="qr-attachment">
+            <div id="qr"></div>
+            <div class="qr-label">
+              <strong>Architecture Review</strong><br>
+              Scan to join the Zoom meeting
+            </div>
+          </div>
+          <div class="reactions">
+            <div class="reaction">🙏 <span class="count">3</span></div>
+            <div class="reaction">👍 <span class="count">2</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="message">
+        <div class="avatar" style="background: #ecb22e;">JL</div>
+        <div class="content">
+          <div class="meta">
+            <span class="author">Jamie Lee</span>
+            <span class="time">10:35 AM</span>
+          </div>
+          <div class="text">Thanks! Joining in 5</div>
+        </div>
+      </div>
+
+      <div class="message">
+        <div class="avatar" style="background: #e01e5a;">SC</div>
+        <div class="content">
+          <div class="meta">
+            <span class="author">Sarah Chen</span>
+            <span class="time">10:36 AM</span>
+          </div>
+          <div class="text">Perfect, just scanned it. See you all in there</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="composer">
+      <div class="composer-box">Message #engineering</div>
+    </div>
+  </div>
+
+  <script>
+    var qr = qrcode(0, 'M');
+    qr.addData('https://zoom.us/j/98234567890?pwd=aBcDeFgHiJkLmN');
+    qr.make();
+    document.getElementById('qr').innerHTML = qr.createImgTag(4, 0);
+  </script>
+</body>
+</html>
